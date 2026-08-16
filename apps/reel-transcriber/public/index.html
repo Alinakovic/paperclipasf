@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reel Transcriber</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🎙️</text></svg>" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Reel Transcriber</h1>
+        <p class="sub">Drop an Instagram reel link. Get the words out of it.</p>
+      </header>
+
+      <form id="form" novalidate>
+        <div id="dropzone" class="dropzone">
+          <input
+            id="url"
+            name="url"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://www.instagram.com/reel/..."
+            aria-label="Instagram reel link"
+          />
+          <button id="submit" type="submit">Transcribe</button>
+        </div>
+        <p class="hint">Paste a link, or drag one in from your browser or Instagram's share sheet.</p>
+      </form>
+
+      <section id="status" class="status" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="status-text">Working…</p>
+        <details id="log-wrap">
+          <summary>Details</summary>
+          <pre id="log"></pre>
+        </details>
+      </section>
+
+      <p id="error" class="error" hidden role="alert"></p>
+
+      <section id="result" class="result" hidden>
+        <div id="meta" class="meta"></div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab is-active" data-view="plain" role="tab">Transcript</button>
+            <button type="button" class="tab" data-view="timestamps" role="tab">Timestamps</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy">Copy</button>
+            <button type="button" id="download">Download .txt</button>
+            <button type="button" id="download-srt">Download .srt</button>
+          </div>
+        </div>
+
+        <article id="transcript" class="transcript"></article>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
