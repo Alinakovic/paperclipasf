@@ -1,0 +1,14 @@
+{
+  "name": "reel-transcriber",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Drop an Instagram reel link, get a transcript.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}
